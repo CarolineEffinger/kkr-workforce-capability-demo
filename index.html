@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lightcast | KKR Capability Gap Dashboard Mockup</title>
+<style>
+  :root{--bg:#f5f7fb;--panel:#ffffff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626;--shadow:0 10px 30px rgba(15,23,42,.08);--radius:18px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:linear-gradient(180deg,#eef4ff 0%,var(--bg) 22%,var(--bg) 100%)}
+  .wrap{max-width:1500px;margin:0 auto;padding:24px}
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);color:#fff;border-radius:24px;padding:26px 28px;box-shadow:var(--shadow)}
+  .hero-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.88;margin-bottom:8px}
+  h1{margin:0;font-size:30px;line-height:1.12}
+  .hero p{margin:10px 0 0;max-width:1060px;color:rgba(255,255,255,.88);font-size:14px;line-height:1.6}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 14px;font-size:12px;color:rgba(255,255,255,.95);white-space:nowrap}
+  .grid{display:grid;gap:16px;margin-top:18px}
+  .filters{grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .filter label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:8px}
+  select{width:100%;border:1px solid var(--line);background:#fbfdff;color:var(--text);border-radius:12px;padding:12px 14px;font-size:14px;outline:none}
+  select:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .kpi .value{font-size:28px;font-weight:800;margin:10px 0 4px}
+  .kpi .sub{font-size:12px;color:var(--muted)}
+  .two-col{grid-template-columns:1.05fr .95fr;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-header{padding:18px 20px 10px;border-bottom:1px solid var(--line)}
+  .panel-header h2{margin:0;font-size:18px}
+  .panel-header .desc{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.5}
+  .panel-body{padding:18px 20px 20px}
+  .bars{display:grid;gap:12px}
+  .bar-row{display:grid;grid-template-columns:160px 1fr 64px;align-items:center;gap:10px}
+  .bar-label{font-size:13px;font-weight:600}
+  .bar-track{position:relative;height:12px;border-radius:999px;background:#eaf0ff;overflow:hidden}
+  .bar-fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--blue),#8b5cf6)}
+  .bar-fill.alt{background:linear-gradient(90deg,var(--green),#22c55e)}
+  .bar-fill.warn{background:linear-gradient(90deg,var(--amber),var(--red))}
+  .bar-value{text-align:right;font-size:13px;font-weight:700}
+  .table-wrap{overflow:auto;max-height:690px}
+  table{width:100%;border-collapse:collapse;min-width:1020px}
+  thead th{position:sticky;top:0;z-index:1;background:#f8fafc;border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:14px 12px}
+  tbody td{border-bottom:1px solid #edf2f7;padding:14px 12px;font-size:13px;vertical-align:top}
+  tbody tr{cursor:pointer;transition:background .15s ease}
+  tbody tr:hover{background:#f8fbff}
+  tbody tr.selected{background:#eff6ff}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .pill.blue{background:#dbeafe;color:#1d4ed8}.pill.green{background:#dcfce7;color:#15803d}.pill.amber{background:#fef3c7;color:#b45309}.pill.red{background:#fee2e2;color:#b91c1c}
+  .detail-grid{display:grid;gap:14px}
+  .detail-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .detail-title h3{margin:0;font-size:22px;line-height:1.2}
+  .detail-title .meta{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+  .mini-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .mini{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fbfdff}
+  .mini .l{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .mini .v{font-size:20px;font-weight:800;margin-top:8px}
+  .skill-table{min-width:0;width:100%}
+  .skill-table th,.skill-table td{padding:12px 10px}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .skill-tags span{background:#eef2ff;color:#3730a3;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:600}
+  .coverage{display:flex;align-items:center;gap:10px}
+  .coverage .meter{width:100%;max-width:180px;height:8px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+  .coverage .meter > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#10b981)}
+  .footer-note{font-size:12px;color:var(--muted);padding:14px 2px 0;line-height:1.6}
+  .subtitle{font-size:13px;color:var(--muted)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .legend span{font-size:11px;font-weight:700;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  @media (max-width:1200px){.filters,.kpis,.two-col,.mini-kpis{grid-template-columns:1fr}.bar-row{grid-template-columns:1fr;gap:6px}.bar-value{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">Lightcast × KKR | Sample output</div>
+        <h1>Portfolio Workforce Capability Gap Dashboard</h1>
+        <p>This mock dashboard illustrates how KKR could explore inferred workforce capability gaps across the portfolio. Users can filter by company, industry, function, and role; view the top in-demand skills for the selected scope; and compare those skills to estimated coverage among workers in the role/company combination.</p>
+      </div>
+      <div class="badge">Dummy data for proposal discussion</div>
+    </div>
+  </section>
+
+  <section class="grid filters">
+    <div class="filter"><label for="companyFilter">Company</label><select id="companyFilter"></select></div>
+    <div class="filter"><label for="industryFilter">Industry</label><select id="industryFilter"></select></div>
+    <div class="filter"><label for="functionFilter">Function</label><select id="functionFilter"></select></div>
+    <div class="filter"><label for="roleFilter">Role</label><select id="roleFilter"></select></div>
+  </section>
+
+  <section class="grid kpis" id="kpiGrid"></section>
+
+  <section class="grid two-col">
+    <div class="panel">
+      <div class="panel-header"><h2>Priority Skills for the Filtered Scope</h2><div class="desc">Skills are ranked using a blend of current market demand, projected growth, and salary premium to signal scarcity. Coverage reflects the estimated share of workers in the selected company × role combination with that skill in social profiles.</div></div>
+      <div class="panel-body">
+        <div class="bars" id="skillBars"></div>
+        <div class="legend"><span>Demand</span><span>Projected growth</span><span>Salary premium / scarcity</span><span>Coverage among workers</span><span>Capability gap</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><h2>Selected Role Drill-Down</h2><div class="desc">Role summary metrics and skill-by-skill gap indicators.</div></div>
+      <div class="panel-body detail-grid" id="detailPanel"></div>
+    </div>
+  </section>
+
+  <section class="grid" style="margin-top:16px;">
+    <div class="panel">
+      <div class="panel-header"><h2>Role Inventory</h2><div class="desc">Click any row to update the drill-down and skill gap view.</div></div>
+      <div class="panel-body"><div class="table-wrap"><table id="roleTable"><thead><tr><th>Role</th><th>Company</th><th>Industry</th><th>Function</th><th>Headcount</th><th>Coverage</th><th>Gap</th><th>Top Scarce Skill</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+  </section>
+
+  <div class="footer-note"><strong>Sample note:</strong> This dashboard is intentionally mock data only. It is structured to show how capability gaps can be explored by company, industry, function, and role, with skill coverage inferred from public profile signals and benchmarked against labor market demand.</div>
+</div>
+
+<script>
+const portfolioData = [
+  {role_id:"R01",company:"Northstar Consumer Brands",industry:"Consumer Products",function:"Commercial Strategy",role:"Commercial Insights Manager",headcount:220,opportunity_score:32,risk_score:41,skills:[{skill:"Data storytelling",demand:92,growth:28,premium:18,coverage:54},{skill:"Dashboarding & BI",demand:89,growth:24,premium:15,coverage:49},{skill:"Scenario analysis",demand:84,growth:21,premium:17,coverage:42},{skill:"Advanced Excel",demand:78,growth:9,premium:6,coverage:76},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:18}]},
+  {role_id:"R02",company:"Northstar Consumer Brands",industry:"Consumer Products",function:"Finance",role:"Finance & Forecasting Manager",headcount:232,opportunity_score:27,risk_score:38,skills:[{skill:"Scenario planning",demand:90,growth:25,premium:21,coverage:38},{skill:"Forecast modeling",demand:87,growth:18,premium:14,coverage:45},{skill:"Data validation",demand:81,growth:12,premium:8,coverage:61},{skill:"Risk sensing",demand:69,growth:16,premium:11,coverage:33},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:20}]},
+  {role_id:"R03",company:"Northstar Consumer Brands",industry:"Consumer Products",function:"Operations",role:"Operations Excellence Manager",headcount:341,opportunity_score:32,risk_score:45,skills:[{skill:"Process mapping",demand:88,growth:19,premium:13,coverage:51},{skill:"Lean improvement",demand:86,growth:12,premium:9,coverage:56},{skill:"Root cause analysis",demand:82,growth:15,premium:10,coverage:47},{skill:"Automation design",demand:76,growth:31,premium:26,coverage:17},{skill:"Change management",demand:79,growth:24,premium:19,coverage:29}]},
+  {role_id:"R04",company:"Apex Retail Group",industry:"Retail & eCommerce",function:"Program Management",role:"Product Program Manager",headcount:244,opportunity_score:54,risk_score:50,skills:[{skill:"Program coordination",demand:91,growth:22,premium:16,coverage:48},{skill:"Stakeholder alignment",demand:85,growth:17,premium:10,coverage:58},{skill:"Roadmapping",demand:80,growth:20,premium:12,coverage:44},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:19},{skill:"Executive communication",demand:68,growth:11,premium:7,coverage:66}]},
+  {role_id:"R05",company:"Apex Retail Group",industry:"Retail & eCommerce",function:"Commercial Operations",role:"Sales Operations Manager",headcount:412,opportunity_score:38,risk_score:43,skills:[{skill:"Sales analytics",demand:89,growth:26,premium:19,coverage:41},{skill:"Forecast hygiene",demand:78,growth:14,premium:8,coverage:60},{skill:"Quote-to-cash process",demand:83,growth:15,premium:10,coverage:34},{skill:"Automation design",demand:76,growth:31,premium:26,coverage:20},{skill:"Process improvement",demand:81,growth:18,premium:12,coverage:49}]},
+  {role_id:"R06",company:"Apex Retail Group",industry:"Retail & eCommerce",function:"Customer Operations",role:"Customer Operations Manager",headcount:101,opportunity_score:31,risk_score:41,skills:[{skill:"Case management",demand:84,growth:17,premium:11,coverage:50},{skill:"Service analytics",demand:79,growth:21,premium:16,coverage:37},{skill:"Knowledge management",demand:72,growth:15,premium:9,coverage:52},{skill:"Workflow management",demand:77,growth:18,premium:13,coverage:44},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:16}]},
+  {role_id:"R07",company:"Orion Health Systems",industry:"Healthcare",function:"Analytics & BI",role:"Data Analytics Manager",headcount:168,opportunity_score:47,risk_score:48,skills:[{skill:"SQL & data prep",demand:92,growth:28,premium:18,coverage:53},{skill:"Dashboarding & BI",demand:89,growth:24,premium:15,coverage:48},{skill:"Pattern recognition",demand:83,growth:16,premium:10,coverage:41},{skill:"Data governance",demand:78,growth:14,premium:8,coverage:46},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:21}]},
+  {role_id:"R08",company:"Orion Health Systems",industry:"Healthcare",function:"People & Talent",role:"Workforce Planning Manager",headcount:165,opportunity_score:26,risk_score:37,skills:[{skill:"Workforce analytics",demand:88,growth:27,premium:21,coverage:36},{skill:"Capacity modeling",demand:83,growth:18,premium:12,coverage:31},{skill:"Scenario planning",demand:90,growth:25,premium:21,coverage:29},{skill:"Talent strategy",demand:77,growth:17,premium:11,coverage:52},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:14}]},
+  {role_id:"R09",company:"Orion Health Systems",industry:"Healthcare",function:"Risk & Compliance",role:"Risk & Compliance Manager",headcount:30,opportunity_score:17,risk_score:28,skills:[{skill:"Policy management",demand:76,growth:13,premium:9,coverage:63},{skill:"Control testing",demand:73,growth:12,premium:8,coverage:58},{skill:"Audit support",demand:69,growth:10,premium:7,coverage:66},{skill:"Risk monitoring",demand:82,growth:15,premium:11,coverage:41},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:12}]},
+  {role_id:"R10",company:"Meridian Industrial Solutions",industry:"Industrials",function:"Supply Chain",role:"Supply Chain Planning Manager",headcount:87,opportunity_score:28,risk_score:32,skills:[{skill:"Demand planning",demand:89,growth:24,premium:19,coverage:42},{skill:"Inventory optimization",demand:84,growth:18,premium:13,coverage:35},{skill:"Scenario planning",demand:90,growth:25,premium:21,coverage:24},{skill:"Supplier coordination",demand:70,growth:10,premium:6,coverage:61},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:15}]},
+  {role_id:"R11",company:"Meridian Industrial Solutions",industry:"Industrials",function:"Operations Excellence",role:"Continuous Improvement Manager",headcount:275,opportunity_score:39,risk_score:40,skills:[{skill:"Lean improvement",demand:86,growth:12,premium:9,coverage:55},{skill:"Process mapping",demand:88,growth:19,premium:13,coverage:44},{skill:"Root cause analysis",demand:82,growth:15,premium:10,coverage:39},{skill:"Automation design",demand:76,growth:31,premium:26,coverage:19},{skill:"Change management",demand:79,growth:24,premium:19,coverage:28}]},
+  {role_id:"R12",company:"Meridian Industrial Solutions",industry:"Industrials",function:"Procurement",role:"Procurement Manager",headcount:96,opportunity_score:22,risk_score:27,skills:[{skill:"Spend analysis",demand:80,growth:14,premium:10,coverage:57},{skill:"Negotiation",demand:69,growth:8,premium:5,coverage:69},{skill:"Supplier management",demand:76,growth:11,premium:7,coverage:65},{skill:"Commercial analytics",demand:78,growth:17,premium:12,coverage:34},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:13}]},
+  {role_id:"R13",company:"Vector Logistics Group",industry:"Logistics & Transportation",function:"Customer Success",role:"Customer Success Operations Manager",headcount:162,opportunity_score:30,risk_score:41,skills:[{skill:"Customer analytics",demand:81,growth:18,premium:13,coverage:43},{skill:"Case management",demand:84,growth:17,premium:11,coverage:49},{skill:"Renewal signals",demand:73,growth:16,premium:10,coverage:28},{skill:"Knowledge management",demand:72,growth:15,premium:9,coverage:54},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:17}]},
+  {role_id:"R14",company:"Vector Logistics Group",industry:"Logistics & Transportation",function:"Quality & Control",role:"Quality Assurance Manager",headcount:147,opportunity_score:28,risk_score:32,skills:[{skill:"Quality assurance",demand:77,growth:12,premium:8,coverage:64},{skill:"Root cause analysis",demand:82,growth:15,premium:10,coverage:37},{skill:"Control testing",demand:73,growth:12,premium:8,coverage:52},{skill:"Remediation tracking",demand:68,growth:11,premium:7,coverage:44},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:11}]},
+  {role_id:"R15",company:"Vector Logistics Group",industry:"Logistics & Transportation",function:"People & Capability",role:"People & Capability Lead",headcount:156,opportunity_score:24,risk_score:32,skills:[{skill:"Capability planning",demand:85,growth:20,premium:15,coverage:31},{skill:"Learning strategy",demand:78,growth:19,premium:13,coverage:42},{skill:"Mobility planning",demand:75,growth:16,premium:10,coverage:29},{skill:"People analytics",demand:80,growth:17,premium:12,coverage:36},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:14}]},
+  {role_id:"R16",company:"Harbor Financial Services",industry:"Financial Services",function:"Data & Insights",role:"Business Intelligence Lead",headcount:273,opportunity_score:48,risk_score:47,skills:[{skill:"Dashboarding & BI",demand:89,growth:24,premium:15,coverage:46},{skill:"SQL & data prep",demand:92,growth:28,premium:18,coverage:51},{skill:"KPI design",demand:84,growth:18,premium:12,coverage:39},{skill:"Insight generation",demand:87,growth:23,premium:17,coverage:33},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:20}]},
+  {role_id:"R17",company:"Harbor Financial Services",industry:"Financial Services",function:"Corporate Strategy",role:"Strategy & Planning Lead",headcount:404,opportunity_score:38,risk_score:37,skills:[{skill:"Market analysis",demand:88,growth:19,premium:14,coverage:45},{skill:"Scenario analysis",demand:90,growth:25,premium:21,coverage:29},{skill:"Strategic thinking",demand:79,growth:14,premium:10,coverage:59},{skill:"Operating model design",demand:83,growth:18,premium:13,coverage:26},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:16}]},
+  {role_id:"R18",company:"Harbor Financial Services",industry:"Financial Services",function:"Transformation",role:"Digital Transformation Lead",headcount:290,opportunity_score:39,risk_score:40,skills:[{skill:"Automation strategy",demand:91,growth:30,premium:24,coverage:24},{skill:"Change management",demand:79,growth:24,premium:19,coverage:35},{skill:"Use case prioritization",demand:83,growth:20,premium:14,coverage:31},{skill:"Benefits tracking",demand:70,growth:13,premium:8,coverage:38},{skill:"AI literacy",demand:74,growth:34,premium:22,coverage:18}]}
+];
+
+const state={company:"All",industry:"All",function:"All",role:"All",selectedRoleId:null};
+const nf = new Intl.NumberFormat('en-US');
+const pct = v => `${v.toFixed(0)}%`;
+function uniqueValues(key){return [...new Set(portfolioData.map(d=>d[key]))].sort((a,b)=>a.localeCompare(b))}
+function populateFilters(){[["companyFilter","company"],["industryFilter","industry"],["functionFilter","function"],["roleFilter","role"]].forEach(([id,key])=>{const sel=document.getElementById(id);sel.innerHTML=["All",...uniqueValues(key)].map(o=>`<option value="${o}">${o}</option>`).join("");sel.addEventListener("change",()=>{state[key]=sel.value;render()})})}
+function filteredData(){return portfolioData.filter(d=>(state.company==="All"||d.company===state.company)&&(state.industry==="All"||d.industry===state.industry)&&(state.function==="All"||d.function===state.function)&&(state.role==="All"||d.role===state.role))}
+function aggregateSkills(data){const map=new Map();data.forEach(role=>{role.skills.forEach(s=>{const key=s.skill;const w=role.headcount;const o=map.get(key)||{skill:key,demand:0,growth:0,premium:0,coverage:0,weight:0};o.demand+=s.demand*w;o.growth+=s.growth*w;o.premium+=s.premium*w;o.coverage+=s.coverage*w;o.weight+=w;map.set(key,o)})});return [...map.values()].map(o=>{const demand=o.demand/o.weight,growth=o.growth/o.weight,premium=o.premium/o.weight,coverage=o.coverage/o.weight,scarcity=demand*.45+growth*.30+premium*.25,gap=Math.max(0,scarcity-coverage);return {skill:o.skill,demand,growth,premium,coverage,gap}}).sort((a,b)=>b.gap-a.gap)}
+function setKPIs(data){const totalHeadcount=data.reduce((s,d)=>s+d.headcount,0),roleCount=data.length,companyCount=[...new Set(data.map(d=>d.company))].length,avgGap=data.length?data.reduce((s,d)=>s+d.skills.reduce((a,b)=>a+Math.max(0,(b.demand*.45+b.growth*.30+b.premium*.25)-b.coverage),0)/d.skills.length,0)/data.length:0,avgCoverage=data.length?data.reduce((s,d)=>s+d.skills.reduce((a,b)=>a+b.coverage,0)/d.skills.length,0)/data.length:0;document.getElementById("kpiGrid").innerHTML=[["Companies in view",companyCount,"portfolio companies"],["Roles in view",roleCount,"role families"],["Employees represented",nf.format(totalHeadcount),"headcount across filtered portfolio"],["Avg coverage",pct(avgCoverage),"estimated skill coverage"],["Avg capability gap",avgGap.toFixed(1),"higher = more scarcity"]].map(([label,value,sub])=>`<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`).join("")}
+function renderSkillBars(data){const skills=aggregateSkills(data).slice(0,6);if(!skills.length){document.getElementById("skillBars").innerHTML=`<div class="subtitle">No records match the selected filters.</div>`;return;}const maxDemand=Math.max(...skills.map(s=>s.demand),1),maxGrowth=Math.max(...skills.map(s=>s.growth),1),maxPremium=Math.max(...skills.map(s=>s.premium),1),maxGap=Math.max(...skills.map(s=>s.gap),1);document.getElementById("skillBars").innerHTML=skills.map(s=>{const demandW=s.demand/maxDemand*100,growthW=s.growth/maxGrowth*100,premiumW=s.premium/maxPremium*100,coverageW=Math.max(7,s.coverage),gapW=s.gap/maxGap*100;return `<div class="panel" style="border-radius:16px;"><div class="panel-body" style="padding:14px 16px;"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px;"><div><div style="font-weight:800">${s.skill}</div><div class="subtitle">Coverage: ${pct(s.coverage)} · Gap: ${s.gap.toFixed(1)}</div></div><span class="pill ${s.gap>40?'red':s.gap>25?'amber':'green'}">${s.gap.toFixed(1)} gap</span></div><div class="bars"><div class="bar-row"><div class="bar-label">Demand</div><div class="bar-track"><div class="bar-fill" style="width:${demandW}%"></div></div><div class="bar-value">${pct(s.demand)}</div></div><div class="bar-row"><div class="bar-label">Growth</div><div class="bar-track"><div class="bar-fill alt" style="width:${growthW}%"></div></div><div class="bar-value">${pct(s.growth)}</div></div><div class="bar-row"><div class="bar-label">Premium</div><div class="bar-track"><div class="bar-fill warn" style="width:${premiumW}%"></div></div><div class="bar-value">${pct(s.premium)}</div></div><div class="bar-row"><div class="bar-label">Coverage</div><div class="bar-track"><div class="bar-fill alt" style="width:${coverageW}%"></div></div><div class="bar-value">${pct(s.coverage)}</div></div><div class="bar-row"><div class="bar-label">Gap</div><div class="bar-track"><div class="bar-fill warn" style="width:${gapW}%"></div></div><div class="bar-value">${s.gap.toFixed(1)}</div></div></div></div></div>`}).join("")}
+function renderRoleTable(data){const tbody=document.querySelector("#roleTable tbody");if(!data.length){tbody.innerHTML=`<tr><td colspan="8" style="padding:18px;color:#64748b;">No records match the selected filters.</td></tr>`;document.getElementById("detailPanel").innerHTML=`<div class="subtitle">No role is available for the current filter combination.</div>`;return;}data=[...data].sort((a,b)=>{const gapA=a.skills.reduce((s,x)=>s+Math.max(0,(x.demand*.45+x.growth*.30+x.premium*.25)-x.coverage),0)/a.skills.length;const gapB=b.skills.reduce((s,x)=>s+Math.max(0,(x.demand*.45+x.growth*.30+x.premium*.25)-x.coverage),0)/b.skills.length;return gapB-gapA});if(!state.selectedRoleId||!data.some(d=>d.role_id===state.selectedRoleId)){state.selectedRoleId=data[0].role_id}tbody.innerHTML=data.map(d=>{const selected=d.role_id===state.selectedRoleId?"selected":"",weightedCoverage=d.skills.reduce((s,x)=>s+x.coverage,0)/d.skills.length,weightedGap=d.skills.reduce((s,x)=>s+Math.max(0,(x.demand*.45+x.growth*.30+x.premium*.25)-x.coverage),0)/d.skills.length,topSkill=[...d.skills].sort((a,b)=>{const ga=Math.max(0,(a.demand*.45+a.growth*.30+a.premium*.25)-a.coverage),gb=Math.max(0,(b.demand*.45+b.growth*.30+b.premium*.25)-b.coverage);return gb-ga})[0];return `<tr class="${selected}" data-role="${d.role_id}"><td><strong>${d.role}</strong><div class="subtitle">${d.role_id}</div></td><td>${d.company}</td><td>${d.industry}</td><td>${d.function}</td><td>${nf.format(d.headcount)}</td><td><span class="pill ${weightedCoverage>=50?'green':weightedCoverage>=35?'amber':'red'}">${pct(weightedCoverage)}</span></td><td><span class="pill ${weightedGap>=35?'red':weightedGap>=20?'amber':'blue'}">${weightedGap.toFixed(1)}</span></td><td>${topSkill.skill}</td></tr>`}).join("");tbody.querySelectorAll("tr").forEach(row=>{row.addEventListener("click",()=>{state.selectedRoleId=row.dataset.role;render()})})}
+function summarizeRole(role){const avgCoverage=role.skills.reduce((s,x)=>s+x.coverage,0)/role.skills.length,avgGap=role.skills.reduce((s,x)=>s+Math.max(0,(x.demand*.45+x.growth*.30+x.premium*.25)-x.coverage),0)/role.skills.length,topSkills=[...role.skills].sort((a,b)=>{const ga=Math.max(0,(a.demand*.45+a.growth*.30+a.premium*.25)-a.coverage),gb=Math.max(0,(b.demand*.45+b.growth*.30+b.premium*.25)-b.coverage);return gb-ga}).slice(0,2);return `<div class="detail-title"><div><h3>${role.role}</h3><div class="meta">${role.company} · ${role.industry} · ${role.function}<br/>${nf.format(role.headcount)} employees represented</div></div><div class="pill ${avgGap>35?'red':avgGap>20?'amber':'green'}">Gap ${avgGap.toFixed(1)}</div></div><div class="mini-kpis"><div class="mini"><div class="l">Headcount</div><div class="v">${nf.format(role.headcount)}</div></div><div class="mini"><div class="l">Opportunity</div><div class="v">${pct(role.opportunity_score)}</div></div><div class="mini"><div class="l">Risk</div><div class="v">${pct(role.risk_score)}</div></div><div class="mini"><div class="l">Coverage</div><div class="v">${pct(avgCoverage)}</div></div></div><div class="panel" style="border-radius:16px;"><div class="panel-header"><h2>Role Summary</h2><div class="desc">This is the role-level capability picture that the filters roll up to.</div></div><div class="panel-body"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;"><div class="mini"><div class="l">Opportunity Score</div><div class="v">${pct(role.opportunity_score)}</div></div><div class="mini"><div class="l">Risk Score</div><div class="v">${pct(role.risk_score)}</div></div><div class="mini"><div class="l">Average Gap</div><div class="v">${avgGap.toFixed(1)}</div></div></div><div style="margin-top:12px;"><div class="subtitle"><strong>Top scarce skills in this role</strong></div><div style="display:grid;gap:10px;margin-top:10px;">${topSkills.map(s=>`<div style="padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fbfdff;"><div style="font-weight:700">${s.skill}</div><div class="subtitle" style="margin-top:4px;">Demand ${pct(s.demand)} · Growth ${pct(s.growth)} · Premium ${pct(s.premium)} · Coverage ${pct(s.coverage)}</div></div>`).join("")}</div></div></div></div><div class="panel" style="border-radius:16px;"><div class="panel-header"><h2>Skill-by-Skill Gap View</h2><div class="desc">Higher demand, growth, and salary premium indicate greater scarcity; lower coverage indicates a larger capability gap.</div></div><div class="panel-body"><div class="table-wrap" style="max-height:420px;"><table class="skill-table"><thead><tr><th>Skill</th><th>Demand</th><th>Growth</th><th>Premium</th><th>Coverage</th><th>Gap</th></tr></thead><tbody>${[...role.skills].sort((a,b)=>{const ga=Math.max(0,(a.demand*.45+a.growth*.30+a.premium*.25)-a.coverage),gb=Math.max(0,(b.demand*.45+b.growth*.30+b.premium*.25)-b.coverage);return gb-ga}).map(s=>{const gap=Math.max(0,(s.demand*.45+s.growth*.30+s.premium*.25)-s.coverage);return `<tr><td style="min-width:220px;"><strong>${s.skill}</strong></td><td>${pct(s.demand)}</td><td>${pct(s.growth)}</td><td>${pct(s.premium)}</td><td><div class="coverage"><div class="meter"><span style="width:${Math.max(8,Math.min(100,s.coverage))}%"></span></div><div style="min-width:54px;font-weight:700;">${pct(s.coverage)}</div></div></td><td><span class="pill ${gap>35?'red':gap>20?'amber':'green'}">${gap.toFixed(1)}</span></td></tr>`}).join("")}</tbody></table></div></div></div>`}
+function renderDetail(data){const role=data.find(d=>d.role_id===state.selectedRoleId)||data[0];if(!role){document.getElementById("detailPanel").innerHTML=`<div class="subtitle">No role is available for the current filter combination.</div>`;return}document.getElementById("detailPanel").innerHTML=summarizeRole(role)}
+function render(){const data=filteredData();setKPIs(data);renderSkillBars(data);renderRoleTable(data);renderDetail(data)}
+populateFilters();render();
+</script>
+</body>
+</html>
